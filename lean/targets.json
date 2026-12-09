@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-184628-76B4-malik-2020-falling-factorial-moment-bound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every positive integer $k$ and every integer $n$ with $0\\le n\\le k$,\n\n$$\n\\frac{n^2}{k}\\left(\\frac{1}{k}\\right)^n\\frac{k!}{(k-n)!}\\le 1.\n$$",
+          "title": "Malik–Lopez-Mobilia Conjecture 1 on the falling factorial bound",
+          "value": "The conjecture bounds each summand in the factorial approximation to $h(k^\\prime)$ in Eq. (20). The authors use this sum to estimate the time relative entropy of a microcanonical ensemble."
+        },
+        "zh": {
+          "statement": "证明对每个正整数 $k$ 和每个满足 $0\\le n\\le k$ 的整数 $n$，都有\n\n$$\n\\frac{n^2}{k}\\left(\\frac{1}{k}\\right)^n\\frac{k!}{(k-n)!}\\le 1.\n$$",
+          "title": "Malik–Lopez-Mobilia 关于下降阶乘上界的猜想 1",
+          "value": "猜想给出了式 (20) 对 $h(k^\\prime)$ 的阶乘和近似中每一项的上界。作者用该和式估计微正则系综的时间相对熵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Taha A. Malik",
+          "Rafael Lopez-Mobilia"
+        ],
+        "locator": "arXiv:2004.07168v1, printed p. 4, §6.1, Conjecture 1 immediately after Eq. (20).",
+        "path": "README.md",
+        "prior_credit": "Malik and Lopez-Mobilia proposed the inequality and reported numerical evidence in arXiv:2004.07168v1. The cited TrureTuring theorem proves the full inequality in Lean.\n\nMalik 和 Lopez-Mobilia 在 arXiv:2004.07168v1 中提出不等式并报告了数值检验。所引 TrureTuring 定理在 Lean 中证明了整个不等式。",
+        "revision": "21ae1c5efa747ba28e62cd93890de67d777b019c",
+        "sha256": "0b2a44d8a0299ff7e3c68464bf60fca7a6ed2b68974d97cce10a80befc4b4fdb"
+      },
+      "state": "preparing",
+      "target_digest": "38fb3cdf09c85a190b3fda6cd24404c2f7cf115f0985e96c10d599037acef429"
+    }
+  }
 }
