@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every positive integer $k$ and every integer $n$ with $0\\le n\\le k$,\n\n$$\n\\frac{n^2}{k}\\left(\\frac{1}{k}\\right)^n\\frac{k!}{(k-n)!}\\le 1.\n$$",
+      "id": "conjecture-1-falling-factorial-bound",
+      "lean_fragment": "  ∀ k : ℕ, 1 ≤ k → ∀ n : ℕ, n ≤ k →\n    (n : ℝ) ^ 2 / (k : ℝ) * (1 / (k : ℝ)) ^ n *\n      ((Nat.factorial k : ℝ) / (Nat.factorial (k - n) : ℝ)) ≤ 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-21ae1c5efa747ba28e62cd93890de67d777b019c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean4Human target states the full pointwise inequality over positive integer k and integer n in the closed interval from zero to k, using real division of factorial values.",
+      "credit": "Taha A. Malik and Rafael Lopez-Mobilia proposed the inequality and reported numerical evidence in arXiv:2004.07168v1. The fixed TrureTuring result is the later formal proof of the inequality.",
+      "motivation": "Conjecture 1 bounds the summands in the factorial approximation to h(k′) in Eq. (20), used in the paper’s estimate of microcanonical time relative entropy.",
+      "statement": "Prove that for every positive integer $k$ and every integer $n$ with $0\\le n\\le k$,\n\n$$\n\\frac{n^2}{k}\\left(\\frac{1}{k}\\right)^n\\frac{k!}{(k-n)!}\\le 1.\n$$",
+      "title": "Malik–Lopez-Mobilia Conjecture 1 on the falling factorial bound"
+    },
+    "zh": {
+      "contribution": "Lean4Human 把完整的逐项不等式表成命题。对所有正整数 k 和从零到 k 的整数 n，阶乘值转为实数后参与乘除运算。",
+      "credit": "Taha A. Malik 和 Rafael Lopez-Mobilia 在 arXiv:2004.07168v1 中提出该猜想并报告数值检验。固定版本的 TrureTuring 声明给出完整的形式化证明。",
+      "motivation": "猜想 1 为式 (20) 中近似 h(k′) 的阶乘和提供逐项上界，论文用该和式估计微正则系综的时间相对熵。",
+      "statement": "证明对每个正整数 $k$ 和每个满足 $0\\le n\\le k$ 的整数 $n$，都有\n\n$$\n\\frac{n^2}{k}\\left(\\frac{1}{k}\\right)^n\\frac{k!}{(k-n)!}\\le 1.\n$$",
+      "title": "Malik–Lopez-Mobilia 关于下降阶乘上界的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-184628-76B4-malik-2020-falling-factorial-moment-bound",
+  "review_scope": {
+    "boundary_cases": "The left side is zero at n = 0. At n = k the factorial denominator is 0! = 1. The case k = 1 admits n = 0 and n = 1.",
+    "correspondence": {
+      "conclusion": "The product of n squared divided by k, the n-th power of 1 divided by k, and k factorial divided by (k minus n) factorial is at most one.",
+      "correspondence": "The frozen README and Target.lean preserve the three factors, the weak inequality, and both endpoints. The two factorials are formed before their quotient in the real numbers.",
+      "definitions": "Each factorial takes a natural number. Lean casts the factorial values, k and n to real numbers where they enter division or the real square. The exponent n is natural.",
+      "hypotheses": "Both statements require positive integer k and integer n with 0 ≤ n ≤ k. Lean expresses positivity by 1 ≤ k, and the natural type of n supplies the lower bound.",
+      "reviewer": "site-review--7U4vDN-oyVcasCq25yoL3nGK_9FXFAaPBqwWMII6oo",
+      "scope": "Conjecture 1 is the termwise inequality. Corollary 3 concerns bounds on h(k′), and the entropy calculation uses further physical and approximation hypotheses.",
+      "source_statement": "The printed p. 4 of arXiv:2004.07168v1, §6.1, states Conjecture 1 immediately after Eq. (20) for integer n in [0, k′]. The frozen README writes k for the positive integer factorial parameter k′."
+    },
+    "dependencies": "Target.lean imports Mathlib and uses its natural factorial, real casts, real division and order, and natural powers. The proof citation is supplied separately at a fixed TrureTuring commit.",
+    "domains": "The variables k and n are natural numbers with 1 ≤ k and n ≤ k. The factorial quotient and the inequality use real arithmetic.",
+    "nonvacuity": "The allowed pair k = 1 and n = 1 attains equality, and k = 2 and n = 1 gives the strict inequality 1/4 < 1.",
+    "preparer": "site-publication-21ae1c5efa747ba28e62cd93890de67d777b019c",
+    "reviewer": "site-review--7U4vDN-oyVcasCq25yoL3nGK_9FXFAaPBqwWMII6oo",
+    "source_sha256": "0b2a44d8a0299ff7e3c68464bf60fca7a6ed2b68974d97cce10a80befc4b4fdb",
+    "target_digest": "38fb3cdf09c85a190b3fda6cd24404c2f7cf115f0985e96c10d599037acef429"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Taha A. Malik",
+      "Rafael Lopez-Mobilia"
+    ],
+    "locator": "arXiv:2004.07168v1, printed p. 4, §6.1, Conjecture 1 immediately after Eq. (20).",
+    "path": "README.md",
+    "prior_credit": "Malik and Lopez-Mobilia proposed the inequality and reported numerical evidence in arXiv:2004.07168v1. The cited TrureTuring theorem proves the full inequality in Lean.\n\nMalik 和 Lopez-Mobilia 在 arXiv:2004.07168v1 中提出不等式并报告了数值检验。所引 TrureTuring 定理在 Lean 中证明了整个不等式。",
+    "revision": "21ae1c5efa747ba28e62cd93890de67d777b019c",
+    "sha256": "0b2a44d8a0299ff7e3c68464bf60fca7a6ed2b68974d97cce10a80befc4b4fdb"
+  },
+  "source_digest": "0b2a44d8a0299ff7e3c68464bf60fca7a6ed2b68974d97cce10a80befc4b4fdb",
+  "sources": {
+    "README.md": {
+      "sha256": "0b2a44d8a0299ff7e3c68464bf60fca7a6ed2b68974d97cce10a80befc4b4fdb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Malik and Lopez-Mobilia, arXiv:2004.07168v1, Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k → ∀ n : ℕ, n ≤ k →\n    (n : ℝ) ^ 2 / (k : ℝ) * (1 / (k : ℝ)) ^ n *\n      ((Nat.factorial k : ℝ) / (Nat.factorial (k - n) : ℝ)) ≤ 1\n",
+    "state": "preparing",
+    "target_digest": "38fb3cdf09c85a190b3fda6cd24404c2f7cf115f0985e96c10d599037acef429"
+  },
+  "target_id": "proposition"
+}

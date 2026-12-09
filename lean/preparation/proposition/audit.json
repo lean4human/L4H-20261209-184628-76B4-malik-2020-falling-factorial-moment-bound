@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the square makes the expression zero and the natural power is the zeroth power. At n = k the factorial denominator is one. For k = 1 and n = 1 the expression is exactly one.",
+      "clause": "conjecture-1-falling-factorial-bound",
+      "conclusion": "Both sides of the correspondence use the same three factors and the same comparison ≤ 1. Their order and the scope of the denominators agree with the frozen displayed formula and Conjecture 1.",
+      "definitions": "Lean uses Nat.factorial on k and on k − n and then casts both values to real numbers. The real factors use n squared and the reciprocal of k raised to the natural exponent n.",
+      "dependencies": "The proposition relies on standard Mathlib natural and real arithmetic. It is stated directly using factorial and the closed range, and the fixed upstream theorem has a definitionally corresponding claim.",
+      "hypotheses": "The positive k in the README ensures the real denominator k is nonzero. The condition n ≤ k makes natural subtraction agree with nonnegative integer subtraction, and the factorial denominator is positive.",
+      "nonvacuity": "The hypotheses are jointly realized at k = 1 and n = 1, with equality, and at k = 2 and n = 1, with left side 1/4. Both are legitimate instances of the stated real inequality.",
+      "quantifiers": "The outer universal quantifier covers every natural k subject to 1 ≤ k. The inner quantifier covers every natural n subject to n ≤ k, the same integer choices as 0 ≤ n ≤ k.",
+      "scope_and_credit": "This is Malik and Lopez-Mobilia’s Conjecture 1, offered with numerical evidence in the 2020 preprint. The later proof is TrureTuring’s result. The claimed scope is the pointwise bound used in the factorial sum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f416d005ae4a3c2987c20ce09d9e27ef40544bcababad76619cac88d8940f1cf",
+  "repository": "lean4human/L4H-20261209-184628-76B4-malik-2020-falling-factorial-moment-bound",
+  "reviewer_operation": "site-review--7U4vDN-oyVcasCq25yoL3nGK_9FXFAaPBqwWMII6oo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete mathematical obligation in the frozen README is the single universally quantified termwise inequality from §6.1, Conjecture 1. The excerpt includes the entire statement and the Lean fragment captures the complete body. The definitions paragraph identifies k with the paper’s k′ and specifies real division and 0! = 1, which the target implements. Eq. (20) supplies the motivating sum, and Corollary 3 and Remark 4 discuss its use. The paper’s numerical evidence and the fixed later TrureTuring proof are credited separately.",
+  "source_digest": "0b2a44d8a0299ff7e3c68464bf60fca7a6ed2b68974d97cce10a80befc4b4fdb",
+  "target_id": "proposition"
+}
