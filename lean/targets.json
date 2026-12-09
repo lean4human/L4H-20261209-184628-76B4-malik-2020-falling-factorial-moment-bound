@@ -24,6 +24,30 @@
           "value": "猜想给出了式 (20) 对 $h(k^\\prime)$ 的阶乘和近似中每一项的上界。作者用该和式估计微正则系综的时间相对熵。"
         }
       },
+      "review": {
+        "boundary_cases": "The left side is zero at n = 0. At n = k the factorial denominator is 0! = 1. The case k = 1 admits n = 0 and n = 1.",
+        "correspondence": {
+          "conclusion": "The product of n squared divided by k, the n-th power of 1 divided by k, and k factorial divided by (k minus n) factorial is at most one.",
+          "correspondence": "The frozen README and Target.lean preserve the three factors, the weak inequality, and both endpoints. The two factorials are formed before their quotient in the real numbers.",
+          "definitions": "Each factorial takes a natural number. Lean casts the factorial values, k and n to real numbers where they enter division or the real square. The exponent n is natural.",
+          "hypotheses": "Both statements require positive integer k and integer n with 0 ≤ n ≤ k. Lean expresses positivity by 1 ≤ k, and the natural type of n supplies the lower bound.",
+          "reviewer": "site-review--7U4vDN-oyVcasCq25yoL3nGK_9FXFAaPBqwWMII6oo",
+          "scope": "Conjecture 1 is the termwise inequality. Corollary 3 concerns bounds on h(k′), and the entropy calculation uses further physical and approximation hypotheses.",
+          "source_statement": "The printed p. 4 of arXiv:2004.07168v1, §6.1, states Conjecture 1 immediately after Eq. (20) for integer n in [0, k′]. The frozen README writes k for the positive integer factorial parameter k′."
+        },
+        "dependencies": "Target.lean imports Mathlib and uses its natural factorial, real casts, real division and order, and natural powers. The proof citation is supplied separately at a fixed TrureTuring commit.",
+        "domains": "The variables k and n are natural numbers with 1 ≤ k and n ≤ k. The factorial quotient and the inequality use real arithmetic.",
+        "evidence": {
+          "audit_sha256": "f17fce5e16c91c6346b779e6f4400efc2d707fc1e64278182798e10e7d713c37",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f416d005ae4a3c2987c20ce09d9e27ef40544bcababad76619cac88d8940f1cf"
+        },
+        "nonvacuity": "The allowed pair k = 1 and n = 1 attains equality, and k = 2 and n = 1 gives the strict inequality 1/4 < 1.",
+        "preparer": "site-publication-21ae1c5efa747ba28e62cd93890de67d777b019c",
+        "reviewer": "site-review--7U4vDN-oyVcasCq25yoL3nGK_9FXFAaPBqwWMII6oo",
+        "source_sha256": "0b2a44d8a0299ff7e3c68464bf60fca7a6ed2b68974d97cce10a80befc4b4fdb",
+        "target_digest": "38fb3cdf09c85a190b3fda6cd24404c2f7cf115f0985e96c10d599037acef429"
+      },
       "source": {
         "authors": [
           "Taha A. Malik",
@@ -35,7 +59,7 @@
         "revision": "21ae1c5efa747ba28e62cd93890de67d777b019c",
         "sha256": "0b2a44d8a0299ff7e3c68464bf60fca7a6ed2b68974d97cce10a80befc4b4fdb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "38fb3cdf09c85a190b3fda6cd24404c2f7cf115f0985e96c10d599037acef429"
     }
   }
